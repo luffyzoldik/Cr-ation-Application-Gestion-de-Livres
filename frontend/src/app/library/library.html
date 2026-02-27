@@ -2,20 +2,29 @@
   <h1>Bibliothèque Virtuelle</h1>
 
   <div class="form-container">
-    <h3>Ajouter un livre</h3>
-    <form (ngSubmit)="onAddBook()">
-      <input type="text" [(ngModel)]="newBook.title" name="title" placeholder="Titre" required>
-      <input type="text" [(ngModel)]="newBook.author" name="author" placeholder="Auteur" required>
-      <input type="number" [(ngModel)]="newBook.year" name="year" placeholder="Année" required>
-      <input type="text" [(ngModel)]="newBook.category" name="category" placeholder="Catégorie" required>
+    <h3>{{ isEditing ? 'Modifier le livre' : 'Ajouter un nouveau livre' }}</h3>
+    
+    <form (ngSubmit)="onSaveBook()">
+      <input type="text" [(ngModel)]="newBook.bookTitle" name="bookTitle" placeholder="Titre du livre" required>
+      <input type="text" [(ngModel)]="newBook.authorName" name="authorName" placeholder="Nom de l'auteur" required>
+      <input type="number" [(ngModel)]="newBook.publishDate" name="publishDate" placeholder="Année de publication" required>
+      <input type="text" [(ngModel)]="newBook.genre" name="genre" placeholder="Genre" required>
       
-      <button type="submit" class="btn-add">Ajouter</button>
+      <div class="form-actions">
+        <button type="submit" class="btn-add" [class.btn-update]="isEditing">
+          {{ isEditing ? '💾 Mettre à jour' : '✨ Ajouter au grimoire' }}
+        </button>
+
+        <button type="button" *ngIf="isEditing" (click)="resetForm()" class="btn-cancel">
+          ❌ Annuler
+        </button>
+      </div>
     </form>
   </div>
 
   <hr>
 
-  <div *ngIf="books.length === 0">Aucun livre disponible.</div>
+  <div *ngIf="books.length === 0">Aucun livre disponible dans les archives.</div>
 
   <table *ngIf="books.length > 0">
     <thead>
@@ -24,17 +33,20 @@
         <th>Titre</th>
         <th>Auteur</th>
         <th>Année</th>
-        <th>Catégorie</th>
-        <th>Action</th> </tr>
+        <th>Genre</th>
+        <th>Actions</th> 
+      </tr>
     </thead>
     <tbody>
       <tr *ngFor="let book of books">
         <td>{{ book.id }}</td>
-        <td><strong>{{ book.title }}</strong></td>
-        <td>{{ book.author }}</td>
-        <td>{{ book.year }}</td>
-        <td><span class="badge">{{ book.category }}</span></td>
-        <td>
+        <td><strong>{{ book.bookTitle }}</strong></td>
+        <td>{{ book.authorName }}</td>
+        <td>{{ book.publishDate }}</td>
+        <td><span class="badge">{{ book.genre }}</span></td>
+        <td class="actions-cell">
+          <button (click)="onEditBook(book)" class="btn-edit">✏️ Modifier</button>
+          
           <button (click)="onDeleteBook(book.id)" class="btn-delete">🗑️ Supprimer</button>
         </td>
       </tr>

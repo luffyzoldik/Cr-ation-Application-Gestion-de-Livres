@@ -1,44 +1,190 @@
-.container { font-family: sans-serif; padding: 20px; }
-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
-th { background-color: #f2f2f2; }
-tr:hover { background-color: #f9f9f9; }
-.badge { background-color: #007bff; color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.8em; }
 
-/* ... garde ton ancien CSS et ajoute ça à la fin ... */
+:host {
+  display: block;
+  min-height: 100vh;
+  background-color: #080808;
+  background-image: radial-gradient(circle at 50% 50%, #1a1505 0%, #000000 80%);
+  color: #c0b090;
+  font-family: 'Cinzel', Georgia, serif;
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
 
-.form-container {
-  background-color: #f9f9f9;
-  padding: 15px;
-  border-radius: 8px;
+
+.container {
+  max-width: 950px;
+  margin: 0 auto;
+  background: rgba(15, 15, 20, 0.85);
+  padding: 40px;
+  border: 1px solid #5c4d3c;
+  border-radius: 4px;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 1);
+}
+
+
+h1 {
+  text-align: center;
+  color: #c8a855; /* Or terni */
+  font-size: 2.5rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  margin-top: 0;
+  margin-bottom: 40px;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+  border-bottom: 1px solid #3a3a3a;
+  padding-bottom: 15px;
+}
+
+h3 {
+  color: #e6e1d3;
+  font-weight: normal;
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+  border-left: 4px solid #c8a855;
+  padding-left: 15px;
   margin-bottom: 20px;
 }
 
+.form-container {
+  background-color: #050505;
+  padding: 20px;
+  border: 1px solid #333;
+  margin-bottom: 30px;
+}
+
 input {
-  margin-right: 10px;
-  padding: 8px;
-  border: 1px solid #4c3a82;
-  border-radius: 4px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin: 8px 0;
+  background-color: #111;
+  border: 1px solid #444;
+  color: #d4c8b4;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+input::placeholder {
+  color: #555;
+}
+
+input:focus {
+  outline: none;
+  border-color: #c8a855;
+  box-shadow: 0 0 10px rgba(200, 168, 85, 0.1);
+}
+
+.form-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
 }
 
 .btn-add {
-  background-color: #28a745; /* Vert */
-  color: white;
-  border: none;
-  padding: 8px 15px;
+  flex: 1;
+  padding: 12px;
+  background: #1c2e1c;
+  border: 1px solid #3d6e3d;
+  color: #aaddaa;
+  text-transform: uppercase;
+  letter-spacing: 1px;
   cursor: pointer;
-  border-radius: 4px;
+  transition: 0.3s;
+}
+.btn-add:hover {
+  background: #2d4a2d;
+  color: #fff;
+  box-shadow: 0 0 15px rgba(61, 110, 61, 0.4);
 }
 
-.btn-delete {
-  background-color: #dc3545; /* Rouge */
-  color: white;
-  border: none;
-  padding: 5px 10px;
-  cursor: pointer;
-  border-radius: 4px;
+.btn-update {
+  background: #102040;
+  border: 1px solid #306090;
+  color: #a0c0ff;
+}
+.btn-update:hover {
+  background: #1e3c72;
+  color: #fff;
+  box-shadow: 0 0 15px rgba(48, 96, 144, 0.4);
 }
 
-.btn-add:hover, .btn-delete:hover {
-  opacity: 0.8;
+.btn-cancel {
+  background: #1a1a1a;
+  border: 1px solid #444;
+  color: #888;
+  padding: 12px 20px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.btn-cancel:hover {
+  border-color: #666;
+  color: #ddd;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background-color: #0e0e0e;
+  border: 1px solid #333;
+}
+
+th {
+  background-color: #151515;
+  color: #8c8c8c;
+  text-align: left;
+  padding: 15px;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  border-bottom: 2px solid #c8a855;
+}
+
+td {
+  padding: 15px;
+  border-bottom: 1px solid #222;
+  color: #c0b090;
+}
+
+td strong {
+  color: #c8a855;
+  font-weight: normal;
+}
+
+tr:hover {
+  background-color: rgba(200, 168, 85, 0.05);
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 8px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  border: 1px solid #444;
+  color: #888;
+  background: #000;
+}
+
+.actions-cell {
+  display: flex;
+  gap: 15px;
+}
+
+.btn-edit, .btn-delete {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0;
+  transition: transform 0.2s;
+}
+
+.btn-edit:hover { filter: drop-shadow(0 0 5px #4da6ff); transform: scale(1.1); }
+.btn-delete:hover { filter: drop-shadow(0 0 5px #ff4444); transform: scale(1.1); }
+
+hr {
+  border: 0;
+  height: 1px;
+  background: #c8a855;
+  opacity: 0.3;
+  margin: 40px 0;
 }

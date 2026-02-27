@@ -3,7 +3,6 @@ package com.library.backend.service;
 import java.util.List;
 import java.util.Optional;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.library.backend.model.Book;
@@ -12,36 +11,46 @@ import com.library.backend.repository.BookRepository;
 @Service
 public class BookService {
 
-    @Autowired
-    private BookRepository bookRepository;
+    // Utilisation de 'final' pour l'immutabilité
+    private final BookRepository repository;
 
-    public List<Book> getAllBooks() {
-        return bookRepository.findAll();
+    // Injection par constructeur
+    public BookService(BookRepository repository) {
+        this.repository = repository;
     }
 
-    public Optional<Book> getBookById(Long id) {
-        return bookRepository.findById(id);
+    public List<Book> fetchAll() {
+        return repository.findAll();
     }
 
-    public Book saveBook(Book book) {
-        return bookRepository.save(book);
+    public Optional<Book> fetchOne(Long id) {
+        return repository.findById(id);
     }
 
-    public Optional<Book> updateBook(Long id, Book bookDetails) {
-        return bookRepository.findById(id).map(existingBook -> {
-            existingBook.setTitle(bookDetails.getTitle());
-            existingBook.setAuthor(bookDetails.getAuthor());
-            existingBook.setYear(bookDetails.getYear());
-            existingBook.setCategory(bookDetails.getCategory());
-            return bookRepository.save(existingBook);
-        });
+    public Book create(Book newBook) {
+        return repository.save(newBook);
     }
 
-    public boolean deleteBook(Long id) {
-        if (bookRepository.existsById(id)) {
-            bookRepository.deleteById(id);
-            return true;
+    public Book modify(Long id, Book info) {
+        Optional<Book> found = repository.findById(id);
+        
+        if (found.isPresent()) {
+            Book existing = found.get();
+            existing.setBookTitle(info.getBookTitle());
+            existing.setAuthorName(info.getAuthorName());
+            existing.setPublishDate(info.getPublishDate());
+            existing.setGenre(info.getGenre());
+            return repository.save(existing);
         }
-        return false;
+        return null; // Retourne null si pas trouvé
+    }
+
+    public boolean remove(Long id) {
+        try {
+            repository.deleteById(id);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
     }
 }

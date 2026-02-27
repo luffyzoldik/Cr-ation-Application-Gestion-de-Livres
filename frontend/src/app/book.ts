@@ -2,12 +2,13 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
+// 1. On récupère les informations d'un livre (id, titre, auteur, date de publication, genre)
 export interface Book {
   id?: number;
-  title: string;
-  author: string;
-  year: number;
-  category: string;
+  bookTitle: string;    
+  authorName: string;   
+  publishDate: number;  
+  genre: string;        
 }
 
 @Injectable({
@@ -15,7 +16,8 @@ export interface Book {
 })
 export class BookService {
   
-  private apiUrl = 'http://localhost:8080/api/books';
+  // 2. On met à jour l'URL 
+  private apiUrl = 'http://localhost:8080/v1/books';
 
   constructor(private http: HttpClient) { }
 
